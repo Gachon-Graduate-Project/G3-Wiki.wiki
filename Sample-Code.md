@@ -83,3 +83,4 @@ def crawl_with_name(name, page):
 ```
 
 ## 2. 이미지 관련 Code 및 Reference 추가
+## 3. System Architecture
