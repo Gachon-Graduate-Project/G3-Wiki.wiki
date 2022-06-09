@@ -128,4 +128,11 @@ if __name__ == '__main__':
     train_iter = torch.utils.data.DataLoader(train_data, batch_size=BATCH_SIZE, shuffle=True, num_workers=1)
     test_iter = torch.utils.data.DataLoader(test_data, batch_size=BATCH_SIZE, shuffle=True, num_workers=1)
     pretrained_model = models.resnet50()
+
+    num_ftrs = pretrained_model.fc.in_features
+    pretrained_model.fc = nn.Linear(num_ftrs, 4)
+    device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
+    pretrained_model = pretrained_model.to(device)
+    criterion = nn.CrossEntropyLoss()
+    optimizer = optim.Adam(pretrained_model.parameters(), lr=LEARNING_RATE)
 ```
