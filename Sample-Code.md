@@ -82,5 +82,50 @@ def crawl_with_name(name, page):
     })
 ```
 
-## 2. 이미지 관련 Code 및 Reference 추가
-## 3. System Architecture
+## 2. Image Classification
+If you want to get more code, open the **Gachon-Graduate-Project/Image-Classification** Repository!
+
+- Image Augmentation
+- Pre-trained Model (ResNet, VGG, DenseNet etc.)
+- Transfer Learning (Change the classifier layer)
+- Train (Epoch: 100, Batch-size: 64, lr: 0.01)
+- Test
+
+```python
+def test_eval(model, data_iter, batch_size):
+    with torch.no_grad():
+        test_loss = 0
+        total = 0
+        correct = 0
+        model.eval()
+        for batch_img, batch_lab in data_iter:
+            X = batch_img.to(device)
+            Y = batch_lab.to(device)
+            y_pred = model(X)
+            _, predicted = torch.max(y_pred.data, 1)
+            correct += (predicted == Y).sum().item()
+            total += batch_img.size(0)
+        val_acc = (100 * correct / total)
+        model.train()
+    return val_acc
+
+if __name__ == '__main__':
+    train_transforms = transforms.Compose([transforms.RandomRotation(30),
+                                           transforms.CenterCrop(224),
+                                           transforms.ToTensor(),
+                                           transforms.Normalize([0.485, 0.456, 0.406],
+                                                                [0.229, 0.224, 0.225])])
+
+    test_transforms = transforms.Compose([transforms.Resize(255),
+                                          transforms.CenterCrop(224),
+                                          transforms.ToTensor(),
+                                          transforms.Normalize([0.485, 0.456, 0.406],
+                                                               [0.229, 0.224, 0.225])])
+
+    train_data = datasets.ImageFolder(DATASET_PATH + '/train', transform=train_transforms)
+    test_data = datasets.ImageFolder(DATASET_PATH + '/test', transform=test_transforms)
+
+    train_iter = torch.utils.data.DataLoader(train_data, batch_size=BATCH_SIZE, shuffle=True, num_workers=1)
+    test_iter = torch.utils.data.DataLoader(test_data, batch_size=BATCH_SIZE, shuffle=True, num_workers=1)
+    pretrained_model = models.resnet50()
+```
