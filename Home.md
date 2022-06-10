@@ -7,8 +7,8 @@ This project is an Undergraduate Graduation Project of the School of Computing, 
 Please check other items for detailed explanation or final presentation ppt/video
 
 ## Final Presentation (추후 수정!)
-* [Final Presentation Video](https://www.youtube.com/watch?v=7TvPDITzIf0)
-* [Final Presentation PPT](https://github.com/Gachon-Graduate-Project/G2-Wiki/files/7710516/Graduation.Project2.pptx)
+* [Final Presentation Video](https://www.youtube.com/watch?v=WHjrERK1itk)
+* [Final Presentation PPT](https://docs.google.com/presentation/d/1nJYljZudhI73p5A8Be2K4peXCBaGO2RI/edit?usp=sharing&ouid=108883268354262234611&rtpof=true&sd=true)
 
 ## Team Members
 ||이강욱|신민오|김민지|
